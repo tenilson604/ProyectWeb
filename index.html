@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProyectWeb — Inicio</title>
+  <!-- Tailwind CSS: CDN oficial en el head (diseño responsivo Mobile First) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Estilos propios: se cargan después de Tailwind para poder sobrescribir -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- FontAwesome CDN: iconos (carrito, redes, menú) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous">
+  <!-- Google Fonts: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="font-outfit antialiased bg-slate-50 text-slate-800">
+  <!-- Navbar sticky: Mobile First (menú hamburguesa en móvil, enlaces en md+) -->
+  <header class="header sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
+    <nav class="container mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between">
+      <a href="#inicio" class="text-lg sm:text-xl font-semibold text-slate-800 hover:text-indigo-600 transition">ProyectWeb</a>
+      <ul class="hidden md:flex items-center gap-6 lg:gap-8">
+        <li><a href="#inicio" class="nav-link">Inicio</a></li>
+        <li><a href="#catalogo" class="nav-link">Catálogo</a></li>
+        <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
+        <li><a href="#contacto" class="nav-link">Contacto</a></li>
+      </ul>
+      <div class="flex items-center gap-3">
+        <button type="button" id="btn-login" class="btn btn-primary btn-sm hidden md:inline-flex" aria-label="Iniciar sesión">Login</button>
+        <span id="nav-hola-cliente" class="hidden md:inline-flex items-center gap-2">
+          <span class="text-slate-600 text-sm font-medium">Hola, Cliente</span>
+          <button type="button" id="btn-logout" class="text-slate-500 hover:text-red-600 text-xs">Salir</button>
+        </span>
+        <button type="button" id="btn-cart" class="relative p-2 rounded-lg hover:bg-slate-100 transition" aria-label="Carrito">
+          <i class="fa-solid fa-cart-shopping text-slate-700 text-xl"></i>
+          <span id="cart-count" class="badge-cart absolute -top-1 -right-1">0</span>
+        </button>
+      </div>
+      <button type="button" id="menu-toggle" class="md:hidden p-2 rounded-lg hover:bg-slate-100" aria-label="Menú">
+        <i class="fa-solid fa-bars text-xl text-slate-700"></i>
+      </button>
+    </nav>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-3">
+      <a href="#inicio" class="block py-2 text-slate-700 hover:text-indigo-600">Inicio</a>
+      <a href="#catalogo" class="block py-2 text-slate-700 hover:text-indigo-600">Catálogo</a>
+      <a href="#nosotros" class="block py-2 text-slate-700 hover:text-indigo-600">Nosotros</a>
+      <a href="#contacto" class="block py-2 text-slate-700 hover:text-indigo-600">Contacto</a>
+      <button type="button" id="btn-login-mobile" class="block w-full text-left py-2 text-slate-700 hover:text-indigo-600">Login</button>
+      <div class="hidden pt-2" id="nav-hola-cliente-mobile"><span class="text-slate-600 font-medium">Hola, Cliente</span> <button type="button" id="btn-logout-mobile" class="text-red-600 text-sm ml-2">Salir</button></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Sección Inicio: espaciado y tipografía responsivos (base = móvil) -->
+    <section id="inicio" class="hero-section py-12 sm:py-16 md:py-24 lg:py-28 scroll-mt-16">
+      <div class="container mx-auto px-4 sm:px-6 text-center">
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 mb-3 sm:mb-4">Bienvenido a ProyectWeb</h1>
+        <p class="text-base sm:text-lg md:text-xl text-slate-600 max-w-2xl mx-auto mb-6 sm:mb-8 px-1">Tu tienda online con los mejores productos. Navega por el catálogo, añade al carrito y compra de forma segura.</p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <a href="#catalogo" class="btn btn-primary">Ver catálogo</a>
+          <a href="#contacto" class="btn btn-secondary">Contactar</a>
+        </div>
+        <!-- Vista de Cliente (solo cuando hay sesión) -->
+        <div id="vista-cliente" class="hidden mt-12 p-6 bg-indigo-50 border border-indigo-200 rounded-2xl max-w-xl mx-auto text-left">
+          <h2 class="text-xl font-semibold text-indigo-900 mb-2">Vista de Cliente</h2>
+          <p class="text-indigo-800">Gracias por iniciar sesión. Como cliente registrado tienes acceso a ofertas exclusivas y seguimiento de pedidos. ¡Disfruta de la compra!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo: grid Mobile First (1 col móvil → 2 sm → 3 lg) -->
+    <section id="catalogo" class="py-10 sm:py-14 md:py-16 lg:py-20 bg-white scroll-mt-16">
+      <div class="container mx-auto px-4 sm:px-6">
+        <h2 class="text-xl sm:text-2xl md:text-3xl font-semibold text-slate-900 mb-6 sm:mb-8 text-center">Catálogo de productos</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6" id="catalog-grid">
+          <!-- Rellenado por script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Nosotros: Quiénes somos (text-justify) + Ubicación (iframe Maps) -->
+    <section id="nosotros" class="py-10 sm:py-14 md:py-20 bg-slate-50 scroll-mt-16">
+      <div class="container mx-auto px-4 sm:px-6">
+        <h2 class="text-xl sm:text-2xl md:text-3xl font-semibold text-slate-900 mb-6 sm:mb-8 text-center">Quiénes somos</h2>
+        <div class="max-w-3xl mx-auto text-slate-700 text-justify mb-8 sm:mb-12 text-sm sm:text-base">
+          <p class="mb-4">ProyectWeb nació con la idea de ofrecer productos de calidad a través de una experiencia de compra sencilla y segura. Somos un equipo comprometido con el servicio al cliente y la satisfacción de quienes confían en nosotros.</p>
+          <p class="mb-4">Nuestra misión es conectar productos con personas, facilitando el acceso a tecnología y accesorios que mejoran el día a día. Trabajamos con proveedores verificados y garantizamos envíos rápidos a toda la península.</p>
+          <p>Si tienes dudas, estamos en la sección de contacto para ayudarte. ¡Gracias por visitarnos!</p>
+        </div>
+        <h3 class="text-xl font-semibold text-slate-900 mb-4 text-center">Ubicación</h3>
+        <div class="rounded-lg sm:rounded-xl overflow-hidden border border-slate-200 shadow-sm max-w-4xl mx-auto aspect-video bg-slate-200 w-full">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3037.497237371635!2d-3.703790323733987!3d40.416775371352!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd42287e239f2c1d%3A0x8e0b1b2b3c4d5e6f!2sPuerta%20del%20Sol%2C%20Madrid!5e0!3m2!1ses!2ses!4v1708000000000!5m2!1ses!2ses" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa de ubicación"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto: formulario responsivo -->
+    <section id="contacto" class="py-10 sm:py-14 md:py-20 bg-white scroll-mt-16">
+      <div class="container mx-auto px-4 sm:px-6 max-w-xl">
+        <h2 class="text-xl sm:text-2xl md:text-3xl font-semibold text-slate-900 mb-6 sm:mb-8 text-center">Contáctanos</h2>
+        <form id="contact-form" class="space-y-4">
+          <div>
+            <label for="contact-name" class="label-field">Nombre</label>
+            <input type="text" id="contact-name" name="nombre" class="input-field" placeholder="Tu nombre" required>
+          </div>
+          <div>
+            <label for="contact-email" class="label-field">Email</label>
+            <input type="email" id="contact-email" name="email" class="input-field" placeholder="tu@email.com" required>
+          </div>
+          <div>
+            <label for="contact-message" class="label-field">Mensaje</label>
+            <textarea id="contact-message" name="mensaje" class="input-field min-h-[120px] resize-y" placeholder="Escribe tu mensaje..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-full">Enviar mensaje</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer con redes sociales -->
+  <footer class="footer-section py-10 bg-slate-900 text-slate-300">
+    <div class="container mx-auto px-4 text-center">
+      <p class="text-sm mb-4">© 2025 ProyectWeb. Proyecto multi-página HTML5 + Tailwind + JS.</p>
+      <nav class="flex justify-center gap-6 text-sm mb-4">
+        <a href="#inicio" class="hover:text-white transition">Inicio</a>
+        <a href="#catalogo" class="hover:text-white transition">Catálogo</a>
+        <a href="#nosotros" class="hover:text-white transition">Nosotros</a>
+        <a href="#contacto" class="hover:text-white transition">Contacto</a>
+      </nav>
+      <div class="flex justify-center gap-4 text-xl">
+        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="hover:text-white transition" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="hover:text-white transition" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="hover:text-white transition" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Login -->
+  <div id="login-modal" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-labelledby="login-modal-title">
+      <div class="flex justify-between items-center mb-6">
+        <h2 id="login-modal-title" class="text-xl font-semibold text-slate-900">Iniciar sesión</h2>
+        <button type="button" id="login-modal-close" class="p-2 rounded-lg hover:bg-slate-100 text-slate-500" aria-label="Cerrar"><i class="fa-solid fa-times"></i></button>
+      </div>
+      <form id="login-form">
+        <div class="mb-4">
+          <label for="login-user" class="label-field">Usuario</label>
+          <input type="text" id="login-user" name="usuario" class="input-field" placeholder="Usuario" required>
+        </div>
+        <div class="mb-6">
+          <label for="login-password" class="label-field">Contraseña</label>
+          <input type="password" id="login-password" name="password" class="input-field" placeholder="Contraseña" required>
+        </div>
+        <button type="submit" class="btn btn-primary w-full">Entrar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Drawer Carrito -->
+  <div id="cart-drawer-overlay" class="drawer-overlay hidden" aria-hidden="true"></div>
+  <aside id="cart-drawer" class="cart-drawer" aria-label="Carrito de compras">
+    <div class="cart-drawer-header">
+      <h2 class="text-lg font-semibold text-slate-900">Carrito</h2>
+      <button type="button" id="cart-drawer-close" class="p-2 rounded-lg hover:bg-slate-100 text-slate-500" aria-label="Cerrar carrito"><i class="fa-solid fa-times"></i></button>
+    </div>
+    <div id="cart-drawer-list" class="cart-drawer-list">
+      <!-- Lista de productos por JS -->
+    </div>
+    <div class="cart-drawer-footer">
+      <p class="flex justify-between text-slate-700 mb-4"><span>Subtotal</span><span id="cart-drawer-subtotal">0,00 €</span></p>
+      <button type="button" id="cart-drawer-checkout" class="btn btn-primary w-full">Finalizar compra</button>
+    </div>
+  </aside>
+
+  <!-- Lógica de carrito, login y UI (vinculado correctamente) -->
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      App.init();
+    });
+  </script>
+</body>
+</html>
