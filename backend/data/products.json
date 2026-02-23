@@ -1,0 +1,44 @@
+[
+  {
+    "id": "1",
+    "name": "Auriculares inalámbricos",
+    "price": 49.99,
+    "description": "Sonido envolvente y cancelación de ruido. Hasta 20h de batería.",
+    "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop"
+  },
+  {
+    "id": "2",
+    "name": "Teclado mecánico RGB",
+    "price": 89.99,
+    "description": "Switches mecánicos, retroiluminación RGB y reposamuñecas magnético.",
+    "image": "https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?w=400&h=300&fit=crop"
+  },
+  {
+    "id": "3",
+    "name": "Monitor 27\" 4K",
+    "price": 329.99,
+    "description": "Panel IPS, 60Hz, HDR10. Ideal para trabajo y contenido.",
+    "image": "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=400&h=300&fit=crop"
+  },
+  {
+    "id": "4",
+    "name": "Ratón ergonómico",
+    "price": 34.99,
+    "description": "Diseño ergonómico, 6 botones programables y sensor preciso.",
+    "image": "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=400&h=300&fit=crop"
+  },
+  {
+    "id": "5",
+    "name": "Webcam Full HD",
+    "price": 59.99,
+    "description": "1080p 30fps, micrófono integrado y privacidad con tapa.",
+    "image": "https://images.unsplash.com/photo-1587826080692-f439cd0b70da?w=400&h=300&fit=crop"
+  },
+  {
+    "id": "6",
+    "name": "SSD 1TB NVMe",
+    "price": 79.99,
+    "description": "Lectura 3500 MB/s. Ideal para sistema y juegos.",
+    "image": "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=400&h=300&fit=crop"
+  }
+]

@@ -30,6 +30,17 @@ main {
   flex: 1;
 }
 
+/* Login/Salir: forzar visibilidad según sesión (evita conflicto con Tailwind) */
+.auth-visible {
+  display: inline-flex !important;
+}
+.auth-visible-block {
+  display: block !important;
+}
+.auth-hidden {
+  display: none !important;
+}
+
 /* Navegación */
 .nav-link {
   color: #475569;
@@ -347,5 +358,42 @@ html {
   .container {
     padding-left: 1.5rem;
     padding-right: 1.5rem;
+  }
+}
+
+/* Vista de Administrador */
+#vista-admin {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.admin-edit-btn,
+.admin-delete-btn {
+  transition: color 0.2s;
+}
+
+.admin-edit-btn:hover,
+.admin-delete-btn:hover {
+  text-decoration: underline;
+}
+
+/* Tabla de productos admin - responsive */
+@media (max-width: 640px) {
+  #admin-tabla-productos {
+    font-size: 0.875rem;
+  }
+  #admin-tabla-productos th,
+  #admin-tabla-productos td {
+    padding: 0.5rem 0.25rem;
   }
 }
