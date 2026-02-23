@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ProyectWeb — Inicio</title>
+  <title>ProyectWeb — Tienda online de tecnología</title>
+  <meta name="description" content="ProyectWeb: tienda online de tecnología. Auriculares, teclados, monitores, ratones, webcams y más. Envíos en México. Precios en pesos mexicanos.">
   <!-- Tailwind CSS: CDN oficial en el head (diseño responsivo Mobile First) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Estilos propios: se cargan después de Tailwind para poder sobrescribir -->
@@ -28,7 +29,7 @@
       </ul>
       <div class="flex items-center gap-3">
         <button type="button" id="btn-login" class="btn btn-primary btn-sm hidden md:inline-flex" aria-label="Iniciar sesión">Login</button>
-        <span id="nav-hola-cliente" class="hidden md:inline-flex items-center gap-2">
+        <span id="nav-hola-cliente" class="auth-hidden md:inline-flex items-center gap-2">
           <span class="text-slate-600 text-sm font-medium">Hola, Cliente</span>
           <button type="button" id="btn-logout" class="text-slate-500 hover:text-red-600 text-xs">Salir</button>
         </span>
@@ -46,8 +47,8 @@
       <a href="#catalogo" class="block py-2 text-slate-700 hover:text-indigo-600">Catálogo</a>
       <a href="#nosotros" class="block py-2 text-slate-700 hover:text-indigo-600">Nosotros</a>
       <a href="#contacto" class="block py-2 text-slate-700 hover:text-indigo-600">Contacto</a>
-      <button type="button" id="btn-login-mobile" class="block w-full text-left py-2 text-slate-700 hover:text-indigo-600">Login</button>
-      <div class="hidden pt-2" id="nav-hola-cliente-mobile"><span class="text-slate-600 font-medium">Hola, Cliente</span> <button type="button" id="btn-logout-mobile" class="text-red-600 text-sm ml-2">Salir</button></div>
+      <button type="button" id="btn-login-mobile" class="block w-full text-left py-2 text-slate-700 hover:text-indigo-600 auth-visible">Login</button>
+      <div class="auth-hidden pt-2" id="nav-hola-cliente-mobile"><span class="text-slate-600 font-medium">Hola, Cliente</span> <button type="button" id="btn-logout-mobile" class="text-red-600 text-sm ml-2">Salir</button></div>
     </div>
   </header>
 
@@ -62,9 +63,150 @@
           <a href="#contacto" class="btn btn-secondary">Contactar</a>
         </div>
         <!-- Vista de Cliente (solo cuando hay sesión) -->
-        <div id="vista-cliente" class="hidden mt-12 p-6 bg-indigo-50 border border-indigo-200 rounded-2xl max-w-xl mx-auto text-left">
-          <h2 class="text-xl font-semibold text-indigo-900 mb-2">Vista de Cliente</h2>
-          <p class="text-indigo-800">Gracias por iniciar sesión. Como cliente registrado tienes acceso a ofertas exclusivas y seguimiento de pedidos. ¡Disfruta de la compra!</p>
+        <div id="vista-cliente" class="hidden mt-12 max-w-2xl mx-auto text-left">
+          <div class="p-6 bg-indigo-50 border border-indigo-200 rounded-2xl mb-6">
+            <h2 class="text-xl font-semibold text-indigo-900 mb-2">Vista de Cliente</h2>
+            <p class="text-indigo-800">Gracias por iniciar sesión. Como cliente registrado tienes acceso a ofertas exclusivas y seguimiento de pedidos. ¡Disfruta de la compra!</p>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+            <h3 class="text-lg font-semibold text-slate-900 mb-4"><i class="fa-solid fa-receipt mr-2 text-indigo-600"></i>Mis pedidos</h3>
+            <div id="mis-pedidos-list" class="space-y-3"></div>
+            <p id="mis-pedidos-empty" class="text-slate-500 text-sm py-4">Aún no tienes pedidos.</p>
+            <p id="mis-pedidos-loading" class="hidden text-slate-500 text-sm py-4">Cargando...</p>
+          </div>
+        </div>
+        <!-- Vista de Administrador (solo cuando hay sesión de admin) -->
+        <div id="vista-admin" class="hidden mt-12 max-w-6xl mx-auto">
+          <div class="bg-gradient-to-r from-purple-50 to-indigo-50 border border-purple-200 rounded-2xl p-6 mb-6">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-2xl font-semibold text-purple-900">
+                <i class="fa-solid fa-shield-halved mr-2"></i>Panel de Administrador
+              </h2>
+              <span class="px-3 py-1 bg-purple-600 text-white text-sm font-medium rounded-full">Admin</span>
+            </div>
+            <p class="text-purple-800">Bienvenido al panel de administración. Gestiona productos, visualiza estadísticas y administra tu tienda.</p>
+          </div>
+
+          <!-- Estadísticas rápidas -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 mb-6">
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm text-slate-600">Total Productos</p>
+                  <p id="admin-total-productos" class="text-2xl font-bold text-slate-900">0</p>
+                </div>
+                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                  <i class="fa-solid fa-box text-blue-600 text-xl"></i>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm text-slate-600">En Carrito</p>
+                  <p id="admin-items-carrito" class="text-2xl font-bold text-slate-900">0</p>
+                </div>
+                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                  <i class="fa-solid fa-cart-shopping text-green-600 text-xl"></i>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm text-slate-600">Valor Total</p>
+                  <p id="admin-valor-total" class="text-2xl font-bold text-slate-900">$0.00 MXN</p>
+                </div>
+                <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                  <i class="fa-solid fa-dollar-sign text-yellow-600 text-xl"></i>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm text-slate-600">Usuarios</p>
+                  <p id="admin-usuarios-activos" class="text-2xl font-bold text-slate-900">—</p>
+                </div>
+                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                  <i class="fa-solid fa-users text-purple-600 text-xl"></i>
+                </div>
+              </div>
+            </div>
+            <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm text-slate-600">Ventas totales</p>
+                  <p id="admin-ventas-totales" class="text-2xl font-bold text-slate-900">$0 MXN</p>
+                </div>
+                <div class="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center">
+                  <i class="fa-solid fa-chart-line text-emerald-600 text-xl"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gestión de Productos -->
+          <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 mb-6">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-xl font-semibold text-slate-900">
+                <i class="fa-solid fa-list mr-2 text-indigo-600"></i>Gestión de Productos
+              </h3>
+              <button type="button" id="btn-agregar-producto" class="btn btn-primary btn-sm">
+                <i class="fa-solid fa-plus mr-1"></i>Nuevo Producto
+              </button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead class="bg-slate-50 border-b border-slate-200">
+                  <tr>
+                    <th class="px-4 py-3 text-left font-semibold text-slate-700">ID</th>
+                    <th class="px-4 py-3 text-left font-semibold text-slate-700">Nombre</th>
+                    <th class="px-4 py-3 text-left font-semibold text-slate-700">Precio</th>
+                    <th class="px-4 py-3 text-left font-semibold text-slate-700">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-tabla-productos" class="divide-y divide-slate-200">
+                  <!-- Rellenado por JavaScript -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Pedidos recientes -->
+          <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 mb-6">
+            <h3 class="text-xl font-semibold text-slate-900 mb-4">
+              <i class="fa-solid fa-receipt mr-2 text-green-600"></i>Pedidos recientes
+            </h3>
+            <div id="admin-pedidos-list" class="space-y-3 max-h-64 overflow-y-auto">
+              <!-- Rellenado por JavaScript -->
+            </div>
+            <p id="admin-pedidos-empty" class="hidden text-slate-500 text-sm py-4">Aún no hay pedidos.</p>
+          </div>
+
+          <!-- Acciones rápidas -->
+          <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+            <h3 class="text-xl font-semibold text-slate-900 mb-4">
+              <i class="fa-solid fa-bolt mr-2 text-yellow-600"></i>Acciones Rápidas
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <button type="button" id="btn-limpiar-carrito" class="p-4 border border-slate-200 rounded-lg hover:bg-slate-50 transition text-left">
+                <i class="fa-solid fa-trash text-red-600 mb-2"></i>
+                <p class="font-medium text-slate-900">Limpiar Carrito</p>
+                <p class="text-sm text-slate-600">Vaciar todos los productos del carrito</p>
+              </button>
+              <button type="button" id="btn-exportar-datos" class="p-4 border border-slate-200 rounded-lg hover:bg-slate-50 transition text-left">
+                <i class="fa-solid fa-download text-blue-600 mb-2"></i>
+                <p class="font-medium text-slate-900">Exportar Datos</p>
+                <p class="text-sm text-slate-600">Descargar datos en JSON</p>
+              </button>
+              <button type="button" id="btn-reset-productos" class="p-4 border border-slate-200 rounded-lg hover:bg-slate-50 transition text-left">
+                <i class="fa-solid fa-rotate-right text-green-600 mb-2"></i>
+                <p class="font-medium text-slate-900">Resetear Productos</p>
+                <p class="text-sm text-slate-600">Restaurar catálogo original</p>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -145,14 +287,80 @@
       </div>
       <form id="login-form">
         <div class="mb-4">
-          <label for="login-user" class="label-field">Usuario</label>
-          <input type="text" id="login-user" name="usuario" class="input-field" placeholder="Usuario" required>
+          <label for="login-user" class="label-field">Usuario o correo</label>
+          <input type="text" id="login-user" name="usuario" class="input-field" placeholder="admin o tu@email.com" required>
+          <p class="text-xs text-slate-500 mt-1">Admin: usuario "admin". Clientes: tu correo electrónico.</p>
         </div>
         <div class="mb-6">
           <label for="login-password" class="label-field">Contraseña</label>
           <input type="password" id="login-password" name="password" class="input-field" placeholder="Contraseña" required>
         </div>
         <button type="submit" class="btn btn-primary w-full">Entrar</button>
+        <p class="text-center text-sm text-slate-600 mt-4">¿No tienes cuenta? <button type="button" id="btn-open-register" class="text-indigo-600 font-medium hover:underline">Registrarse</button></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Registro -->
+  <div id="register-modal" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-labelledby="register-modal-title">
+      <div class="flex justify-between items-center mb-6">
+        <h2 id="register-modal-title" class="text-xl font-semibold text-slate-900">Crear cuenta</h2>
+        <button type="button" id="register-modal-close" class="p-2 rounded-lg hover:bg-slate-100 text-slate-500" aria-label="Cerrar"><i class="fa-solid fa-times"></i></button>
+      </div>
+      <form id="register-form">
+        <div class="mb-4">
+          <label for="register-name" class="label-field">Nombre</label>
+          <input type="text" id="register-name" name="nombre" class="input-field" placeholder="Tu nombre" required>
+        </div>
+        <div class="mb-4">
+          <label for="register-email" class="label-field">Correo electrónico</label>
+          <input type="email" id="register-email" name="email" class="input-field" placeholder="tu@email.com" required>
+        </div>
+        <div class="mb-6">
+          <label for="register-password" class="label-field">Contraseña (mín. 6 caracteres)</label>
+          <input type="password" id="register-password" name="password" class="input-field" minlength="6" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary w-full">Registrarme</button>
+        <p class="text-center text-sm text-slate-600 mt-4">¿Ya tienes cuenta? <button type="button" id="btn-open-login" class="text-indigo-600 font-medium hover:underline">Iniciar sesión</button></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Agregar/Editar Producto (Admin) -->
+  <div id="product-modal" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal-box max-w-2xl" role="dialog" aria-labelledby="product-modal-title">
+      <div class="flex justify-between items-center mb-6">
+        <h2 id="product-modal-title" class="text-xl font-semibold text-slate-900">Nuevo Producto</h2>
+        <button type="button" id="product-modal-close" class="p-2 rounded-lg hover:bg-slate-100 text-slate-500" aria-label="Cerrar"><i class="fa-solid fa-times"></i></button>
+      </div>
+      <form id="product-form">
+        <input type="hidden" id="product-id" name="id">
+        <div class="mb-4">
+          <label for="product-name" class="label-field">Nombre del Producto</label>
+          <input type="text" id="product-name" name="name" class="input-field" placeholder="Ej: Auriculares inalámbricos" required>
+        </div>
+        <div class="mb-4">
+          <label for="product-price" class="label-field">Precio ($ MXN)</label>
+          <input type="number" id="product-price" name="price" class="input-field" step="0.01" min="0" placeholder="49.99" required>
+        </div>
+        <div class="mb-4">
+          <label for="product-description" class="label-field">Descripción</label>
+          <textarea id="product-description" name="description" class="input-field min-h-[100px] resize-y" placeholder="Descripción del producto..." required></textarea>
+        </div>
+        <div class="mb-4">
+          <label for="product-image" class="label-field">URL de Imagen</label>
+          <input type="url" id="product-image" name="image" class="input-field" placeholder="https://images.unsplash.com/photo-..." required>
+          <p class="text-xs text-slate-500 mt-1">Pega la URL de una imagen del producto (Unsplash, Imgur, etc.)</p>
+          <div id="product-image-preview" class="mt-2 hidden">
+            <p class="text-xs text-slate-600 mb-1">Vista previa:</p>
+            <img id="product-image-preview-img" src="" alt="Vista previa" class="w-full max-h-40 object-contain rounded-lg border border-slate-200 bg-slate-50">
+          </div>
+        </div>
+        <div class="flex gap-3">
+          <button type="submit" class="btn btn-primary flex-1">Guardar</button>
+          <button type="button" id="product-modal-cancel" class="btn btn-secondary">Cancelar</button>
+        </div>
       </form>
     </div>
   </div>
@@ -168,12 +376,53 @@
       <!-- Lista de productos por JS -->
     </div>
     <div class="cart-drawer-footer">
-      <p class="flex justify-between text-slate-700 mb-4"><span>Subtotal</span><span id="cart-drawer-subtotal">0,00 €</span></p>
+      <p class="flex justify-between text-slate-700 mb-4"><span>Subtotal</span><span id="cart-drawer-subtotal">$0.00 MXN</span></p>
       <button type="button" id="cart-drawer-checkout" class="btn btn-primary w-full">Finalizar compra</button>
     </div>
   </aside>
 
-  <!-- Lógica de carrito, login y UI (vinculado correctamente) -->
+  <!-- Modal Checkout: datos de envío y confirmación -->
+  <div id="checkout-modal" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal-box max-w-lg" role="dialog" aria-labelledby="checkout-modal-title">
+      <div class="flex justify-between items-center mb-4">
+        <h2 id="checkout-modal-title" class="text-xl font-semibold text-slate-900">Finalizar compra</h2>
+        <button type="button" id="checkout-modal-close" class="p-2 rounded-lg hover:bg-slate-100 text-slate-500" aria-label="Cerrar"><i class="fa-solid fa-times"></i></button>
+      </div>
+      <div id="checkout-summary" class="mb-4 p-4 bg-slate-50 rounded-lg text-sm text-slate-700"></div>
+      <form id="checkout-form">
+        <div class="mb-3">
+          <label for="checkout-name" class="label-field">Nombre completo</label>
+          <input type="text" id="checkout-name" name="nombre" class="input-field" placeholder="Tu nombre" required>
+        </div>
+        <div class="mb-3">
+          <label for="checkout-email" class="label-field">Correo electrónico</label>
+          <input type="email" id="checkout-email" name="email" class="input-field" placeholder="tu@email.com" required>
+        </div>
+        <div class="mb-3">
+          <label for="checkout-phone" class="label-field">Teléfono</label>
+          <input type="tel" id="checkout-phone" name="telefono" class="input-field" placeholder="55 1234 5678" required>
+        </div>
+        <div class="mb-4">
+          <label for="checkout-address" class="label-field">Dirección de envío</label>
+          <textarea id="checkout-address" name="direccion" class="input-field min-h-[80px] resize-y" placeholder="Calle, número, colonia, CP, ciudad..." required></textarea>
+        </div>
+        <div class="flex gap-3">
+          <button type="submit" class="btn btn-primary flex-1">Confirmar pedido</button>
+          <button type="button" id="checkout-modal-cancel" class="btn btn-secondary">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mensaje de resultado de pago (Mercado Pago / PayPal) -->
+  <div id="payment-result" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/50">
+    <div class="bg-white rounded-2xl p-6 max-w-md w-full text-center shadow-xl">
+      <p id="payment-result-text" class="text-slate-700 mb-4"></p>
+      <button type="button" id="payment-result-close" class="btn btn-primary">Entendido</button>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
   <script src="script.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
